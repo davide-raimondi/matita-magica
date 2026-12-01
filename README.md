@@ -8,15 +8,15 @@
 
 ## ✨ Funzionalità Principali
 
-- 🎨 **14 Lezioni Passo-Passo Divise in 3 Categorie**:
+- 🎨 **14 Lezioni Passo-Passo in Stile Kawaii (3 Categorie)**:
   - **🐾 Animali (6)**: 🐱 Gattino Dolce, 🐶 Cagnolino Allegro, 🐰 Coniglietto Birichino, 🐠 Pesciolino Tropicale, 🦋 Farfalla Magica, 🐧 Pinguino Birichino.
   - **🚗 Mezzi (4)**: 🚗 Macchinina Sprint, ✈️ Aereo nei Cieli, 🚀 Razzo Spaziale, ⛵ Barchetta a Vela.
   - **🌟 Natura & Oggetti (4)**: ⭐ Stella Sorridente, 🍦 Gelato Goloso, 🏠 Casetta nel Bosco, 🍄 Funghetto Magico.
-- ✏️ **Tratto Vettoriale Animato**: La "matita magica" disegna sullo schermo mostrando passo dopo passo il movimento e la direzione del tratto.
-- 🔊 **Effetti Sonori & Audio**: Sintesi audio integrata per offrire feedback sonori e incoraggiamento a ogni passaggio completato.
-- 🌍 **Bilingue (IT / EN)**: Interfaccia e istruzioni complete in Italiano e Inglese con selettore rapido della lingua.
-- 🖼️ **Galleria Personale & Foto del Disegno Reale**: Tracciamento dei progressi e possibilità di scattare una foto del disegno realizzato dal bambino su carta.
-- 📱 **Mobile-First & Touch Friendly**: Interfaccia fluida a schermo intero, progettata per essere utilizzata comodamente su smartphone e tablet.
+- ✏️ **Tratto Vettoriale Animato & Velocità Regolabile**: Animazione progressiva del tratto con velocità *Normale* o *Lento* e rivelazione finale a colori.
+- 🖌️ **Lavagna Magica & Ricalco Guidato (Ghost Tracing)**: Disegno libero con tratto fluido, 7 colori kawaii + **Penna Arcobaleno**, gomma, **Secchiello (Colora)**, **Timbri Kawaii**, **Undo / Redo** e sagome guida regolabili in opacità.
+- 🔊 **Sintesi Vocale & Suoni Interattivi**: Lettura ad alta voce in italiano (manuale o automatica a ogni passaggio) ed effetti sonori sintetizzati con controllo volume.
+- 🖼️ **Galleria Personale, Fotocamera & Condivisione**: Salvataggio su **IndexedDB** (senza il limite stretto di `localStorage`), acquisizione da **Fotocamera** o **Galleria**, visualizzatore a schermo intero e **Condivisione / Download** dei disegni.
+- 📱 **Web App + App Android (APK)**: Interfaccia mobile-first touch-friendly disponibile sia su browser che come app Android nativa (`matita-magica.apk`).
 
 ## 📁 Struttura del Progetto
 

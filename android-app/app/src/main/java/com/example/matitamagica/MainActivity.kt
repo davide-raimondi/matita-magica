@@ -7,7 +7,9 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Base64
 import android.view.ViewGroup
+import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
@@ -132,6 +134,38 @@ class MainActivity : ComponentActivity() {
 
         setContentView(webView)
 
+        // Bridge nativo per condividere i disegni tramite Share Sheet Android
+        webView.addJavascriptInterface(object {
+            @JavascriptInterface
+            fun shareImage(dataUrl: String, fileName: String) {
+                runOnUiThread {
+                    try {
+                        val commaIdx = dataUrl.indexOf(',')
+                        val base64Part = if (commaIdx >= 0) dataUrl.substring(commaIdx + 1) else dataUrl
+                        val bytes = Base64.decode(base64Part, Base64.DEFAULT)
+                        val safeName = fileName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                        val dir = File(cacheDir, "shared").apply { mkdirs() }
+                        val outFile = File(dir, if (safeName.endsWith(".jpg")) safeName else "$safeName.jpg")
+                        outFile.writeBytes(bytes)
+
+                        val uri = FileProvider.getUriForFile(
+                            this@MainActivity,
+                            "$packageName.fileprovider",
+                            outFile
+                        )
+                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "image/jpeg"
+                            putExtra(Intent.EXTRA_STREAM, uri)
+                            putExtra(Intent.EXTRA_TEXT, "Guarda il disegno fatto con Matita Magica! 🎨")
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        startActivity(Intent.createChooser(shareIntent, "Condividi il disegno"))
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }, "AndroidShare")
+
         // Load the bundled HTML app
         webView.loadUrl("file:///android_asset/index.html")
 
@@ -143,6 +177,10 @@ class MainActivity : ComponentActivity() {
                     "  const viewer = document.getElementById('photoViewerModal'); " +
                     "  if (viewer && viewer.classList.contains('active')) { " +
                     "    closeFullPhoto(); return true; " +
+                    "  } " +
+                    "  const confirmDel = document.getElementById('confirmDeleteModal'); " +
+                    "  if (confirmDel && confirmDel.classList.contains('active')) { " +
+                    "    closeDeleteConfirm(); return true; " +
                     "  } " +
                     "  const source = document.getElementById('photoSourceModal'); " +
                     "  if (source && source.classList.contains('active')) { " +
@@ -158,6 +196,10 @@ class MainActivity : ComponentActivity() {
                     "  } " +
                     "  const player = document.getElementById('viewPlayer'); " +
                     "  if (player && player.classList.contains('active')) { " +
+                    "    switchView('home'); return true; " +
+                    "  } " +
+                    "  const canvasView = document.getElementById('viewCanvas'); " +
+                    "  if (canvasView && canvasView.classList.contains('active')) { " +
                     "    switchView('home'); return true; " +
                     "  } " +
                     "  const gallery = document.getElementById('viewGallery'); " +

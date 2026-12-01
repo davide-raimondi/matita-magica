@@ -539,15 +539,15 @@
       fill: none;
       stroke-dasharray: 1400;
       stroke-dashoffset: 1400;
-      animation: drawStroke 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      animation: drawStroke var(--draw-duration, 1.8s) cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     .stroke-current.has-fill {
-      animation: drawStroke 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards, fillStroke 0.35s ease 1.5s forwards;
+      animation: drawStroke var(--draw-duration, 1.8s) cubic-bezier(0.4, 0, 0.2, 1) forwards, fillStroke 0.35s ease var(--fill-delay, 1.5s) forwards;
     }
 
     .stroke-fill-only {
-      animation: popFillIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.6s both;
+      animation: popFillIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) var(--fill-delay, 1.6s) both;
       transform-origin: center;
     }
 
@@ -898,6 +898,21 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
+    .photo-viewer-share {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, #3A86FF, #4ECDC4);
+      color: white;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
     .btn-celebrate {
       width: 100%;
       padding: 16px;
@@ -1079,18 +1094,18 @@
       background: #E0F5EF;
     }
 
-    /* Azioni card galleria: Rifai / Foto / Elimina */
+    /* Azioni card galleria: Rifai / Foto / Condividi / Elimina */
     .art-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      gap: 6px;
       margin-top: auto;
     }
 
     .art-action-btn {
       border-radius: 12px;
       padding: 9px 4px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -1101,7 +1116,7 @@
       font-family: inherit;
     }
 
-    .art-action-btn .ico { font-size: 1.2rem; }
+    .art-action-btn .ico { font-size: 1.15rem; }
     .art-action-btn:active { transform: scale(0.94); }
 
     .art-action-btn.redo {
@@ -1114,6 +1129,12 @@
       background: #F0FAF7;
       border: 1.5px solid var(--secondary-dark);
       color: var(--secondary-dark);
+    }
+
+    .art-action-btn.share {
+      background: #F5EEFF;
+      border: 1.5px solid #9D4EDD;
+      color: #7B2CBF;
     }
 
     .art-action-btn.delete {
@@ -1426,6 +1447,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      padding-bottom: 16px;
     }
 
     .palette-swatches {
@@ -1493,6 +1515,182 @@
       border-color: var(--primary);
       color: var(--primary);
       transform: scale(1.1);
+    }
+
+    .canvas-action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .canvas-mode-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .canvas-mode-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #E5DFD3;
+      background: white;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .canvas-mode-btn.active {
+      background: #FFE8EE;
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 3px 10px rgba(255, 94, 126, 0.2);
+    }
+
+    .stamps-bar {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #FFF9F2;
+      padding: 8px 10px;
+      border-radius: 16px;
+      border: 1.5px solid #F3E6D3;
+    }
+
+    .stamps-bar.visible {
+      display: flex;
+    }
+
+    .stamp-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: white;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stamp-btn.active {
+      border-color: var(--primary);
+      background: #FFE8EE;
+      transform: scale(1.12);
+    }
+
+    .settings-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .settings-toggle-row span {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #D9D3C7;
+      border-radius: 30px;
+      transition: 0.25s;
+    }
+
+    .toggle-slider:before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--secondary-dark);
+    }
+
+    .toggle-switch input:checked + .toggle-slider:before {
+      transform: translateX(22px);
+    }
+
+    .speed-pill-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .speed-pill-btn {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid #E5DFD3;
+      background: white;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .speed-pill-btn.active {
+      background: #EEF4FF;
+      border-color: #3A86FF;
+      color: #2563c9;
+    }
+
+    .app-toast {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(43, 45, 66, 0.92);
+      color: white;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+      z-index: 3000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     @media (max-width: 600px) {
@@ -1627,7 +1825,8 @@
             <p id="lblCanvasSubtitle">Disegna col dito o ricalca la sagoma guida!</p>
           </div>
           <div class="canvas-quick-actions">
-            <button class="canvas-action-btn" id="btnCanvasUndo" onclick="undoCanvas()" title="Annulla ultimo tratto">↩️</button>
+            <button class="canvas-action-btn" id="btnCanvasUndo" onclick="undoCanvas()" title="Annulla ultimo tratto" disabled>↩️</button>
+            <button class="canvas-action-btn" id="btnCanvasRedo" onclick="redoCanvas()" title="Ripeti tratto" disabled>↪️</button>
             <button class="canvas-action-btn" id="btnCanvasClear" onclick="clearCanvas()" title="Pulisci tutto">🗑️</button>
             <button class="canvas-action-btn save-btn" id="btnCanvasSave" onclick="saveCanvasToGallery()" title="Salva nei miei Disegni">💾 <span id="lblCanvasSaveText">Salva</span></button>
           </div>
@@ -1652,8 +1851,14 @@
           <canvas id="paintCanvas" width="800" height="800"></canvas>
         </div>
 
-        <!-- Strumenti: Palette Colori & Pennello -->
+        <!-- Strumenti: Modalità, Timbri, Palette Colori & Pennello -->
         <div class="canvas-toolbar">
+          <div class="canvas-mode-row">
+            <button class="canvas-mode-btn active" id="modeBrushBtn" onclick="setCanvasTool('brush')">✏️ Pennello</button>
+            <button class="canvas-mode-btn" id="modeFillBtn" onclick="setCanvasTool('fill')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg> Secchiello</button>
+            <button class="canvas-mode-btn" id="modeStampBtn" onclick="setCanvasTool('stamp')">⭐ Timbri</button>
+          </div>
+          <div class="stamps-bar" id="stampsBar"></div>
           <div class="palette-swatches" id="paletteSwatches"></div>
           <div class="brush-size-picker">
             <button class="brush-size-btn size-sm" onclick="setBrushSize(4)" title="Fine">●</button>
@@ -1731,6 +1936,27 @@
         </div>
       </div>
 
+      <!-- Lettura Vocale Automatica -->
+      <div class="settings-group">
+        <label for="autoSpeakToggle">🗣️ Lettura Vocale Automatica</label>
+        <div class="settings-toggle-row">
+          <span>Legge ad alta voce ogni nuovo passaggio</span>
+          <label class="toggle-switch" style="margin-bottom:0;">
+            <input type="checkbox" id="autoSpeakToggle" onchange="toggleAutoSpeak(this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Velocità Animazione Tratto -->
+      <div class="settings-group">
+        <label>🐢 Velocità Animazione Tratto</label>
+        <div class="speed-pill-group">
+          <button type="button" class="speed-pill-btn active" id="btnSpeedNormal" onclick="setAnimSpeed('normal')">🐇 Normale</button>
+          <button type="button" class="speed-pill-btn" id="btnSpeedSlow" onclick="setAnimSpeed('slow')">🐢 Lento</button>
+        </div>
+      </div>
+
       <button class="btn-celebrate" onclick="closeSettingsModal()">
         <span id="btnSettingsClose">✓ Salva & Chiudi</span>
       </button>
@@ -1767,8 +1993,11 @@
   <!-- VISUALIZZATORE FOTO REALE -->
   <div class="photo-viewer-overlay" id="photoViewerModal" onclick="closeFullPhoto()">
     <button class="photo-viewer-back" id="btnPhotoViewerBack" onclick="closeFullPhoto(); event.stopPropagation();">← Indietro</button>
+    <button class="photo-viewer-share" id="btnPhotoViewerShare" onclick="shareCurrentViewerPhoto(); event.stopPropagation();">📤 Condividi</button>
     <img id="photoViewerImg" src="" alt="Foto del disegno reale" onclick="event.stopPropagation()">
   </div>
+
+  <div class="app-toast" id="appToast"></div>
 
   <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav">
@@ -1955,6 +2184,95 @@
     const STORAGE_KEY_PHOTOS = "matita_magica_photos";
     const STORAGE_KEY_LANG = "matita_magica_lang";
     const STORAGE_KEY_VOLUME = "matita_magica_volume";
+    const STORAGE_KEY_AUTO_SPEAK = "matita_magica_auto_speak";
+    const STORAGE_KEY_ANIM_SPEED = "matita_magica_anim_speed";
+
+    const IDB_NAME = "MatitaMagicaDB";
+    const IDB_STORE = "photos";
+    let photoDbPromise = null;
+
+    function openPhotoDb() {
+      if (photoDbPromise) return photoDbPromise;
+      photoDbPromise = new Promise((resolve) => {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+      return photoDbPromise;
+    }
+
+    async function idbGetAllPhotos() {
+      const db = await openPhotoDb();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const result = {};
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              result[cursor.key] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve(result);
+            }
+          };
+          cursorReq.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function idbPutPhoto(id, dataUrl) {
+      const db = await openPhotoDb();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(dataUrl, id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function idbDeletePhoto(id) {
+      const db = await openPhotoDb();
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(id);
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("appToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 2400);
+    }
 
     function safeParse(key, fallback) {
       try {
@@ -1970,11 +2288,38 @@
       photos: safeParse(STORAGE_KEY_PHOTOS, {}),
       lang: "it",
       volume: parseFloat(localStorage.getItem(STORAGE_KEY_VOLUME) || "0.8"),
+      autoSpeak: localStorage.getItem(STORAGE_KEY_AUTO_SPEAK) === "true",
+      animSpeed: localStorage.getItem(STORAGE_KEY_ANIM_SPEED) || "normal",
       currentLesson: null,
       currentStepIndex: 0,
       activeCategory: "ALL",
-      confettiActive: false
+      confettiActive: false,
+      photoDbReady: false,
+      viewerPhotoId: null
     };
+
+    function applyAnimSpeed() {
+      const isSlow = state.animSpeed === "slow";
+      document.documentElement.style.setProperty("--draw-duration", isSlow ? "3.2s" : "1.8s");
+      document.documentElement.style.setProperty("--fill-delay", isSlow ? "2.8s" : "1.5s");
+      const btnN = document.getElementById("btnSpeedNormal");
+      const btnS = document.getElementById("btnSpeedSlow");
+      if (btnN) btnN.classList.toggle("active", !isSlow);
+      if (btnS) btnS.classList.toggle("active", isSlow);
+    }
+
+    function setAnimSpeed(speed) {
+      state.animSpeed = speed === "slow" ? "slow" : "normal";
+      applyAnimSpeed();
+      saveState();
+      soundPop();
+    }
+
+    function toggleAutoSpeak(enabled) {
+      state.autoSpeak = !!enabled;
+      saveState();
+      soundPop();
+    }
 
     // Salva una singola chiave senza bloccare il resto dell'app se la memoria è piena
     function safeSet(key, value) {
@@ -1987,15 +2332,41 @@
       }
     }
 
-    // Ritorna false se le foto non sono state salvate (memoria piena)
+    // Salva preferenze e lista lezioni completate (le foto vivono in IndexedDB con fallback localStorage)
     function saveState() {
       safeSet(STORAGE_KEY_LANG, "it");
       safeSet(STORAGE_KEY_VOLUME, state.volume.toString());
+      safeSet(STORAGE_KEY_AUTO_SPEAK, state.autoSpeak ? "true" : "false");
+      safeSet(STORAGE_KEY_ANIM_SPEED, state.animSpeed);
       safeSet(STORAGE_KEY_COMPLETED, JSON.stringify(state.completedLessons));
-      return safeSet(STORAGE_KEY_PHOTOS, JSON.stringify(state.photos));
+      if (!state.photoDbReady) {
+        return safeSet(STORAGE_KEY_PHOTOS, JSON.stringify(state.photos));
+      }
+      return true;
     }
 
-    // Ridimensiona e comprime la foto (max 900px, JPEG) per non riempire la memoria
+    async function hydratePhotosFromIndexedDb() {
+      const db = await openPhotoDb();
+      if (!db) return;
+      state.photoDbReady = true;
+      const legacyPhotos = safeParse(STORAGE_KEY_PHOTOS, {});
+      const legacyKeys = Object.keys(legacyPhotos);
+      for (const k of legacyKeys) {
+        await idbPutPhoto(k, legacyPhotos[k]);
+      }
+      if (legacyKeys.length > 0) {
+        try { localStorage.removeItem(STORAGE_KEY_PHOTOS); } catch (e) {}
+      }
+      const idbPhotos = await idbGetAllPhotos();
+      if (idbPhotos) {
+        state.photos = Object.assign({}, legacyPhotos, idbPhotos);
+        if (document.getElementById("viewGallery")?.classList.contains("active")) {
+          renderGallery();
+        }
+      }
+    }
+
+    // Ridimensiona e comprime la foto (max 900px, JPEG) per ottimizzare spazio e prestazioni
     function compressPhoto(file, callback) {
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -2010,7 +2381,7 @@
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          callback(canvas.toDataURL("image/jpeg", 0.72));
+          callback(canvas.toDataURL("image/jpeg", 0.78));
         };
         img.onerror = function() { callback(e.target.result); };
         img.src = e.target.result;
@@ -2021,8 +2392,16 @@
     function storePhoto(lessonId, dataUrl) {
       const previous = state.photos[lessonId];
       state.photos[lessonId] = dataUrl;
+      if (state.photoDbReady) {
+        idbPutPhoto(lessonId, dataUrl).then((ok) => {
+          if (!ok) {
+            safeSet(STORAGE_KEY_PHOTOS, JSON.stringify(state.photos));
+          }
+        });
+        saveState();
+        return true;
+      }
       if (!saveState()) {
-        // Ripristina e avvisa: la foto non entra in memoria
         if (previous) state.photos[lessonId] = previous; else delete state.photos[lessonId];
         saveState();
         alert(I18N[state.lang].storageFull);
@@ -2356,6 +2735,9 @@
       }
 
       soundStepSuccess();
+      if (state.autoSpeak) {
+        setTimeout(() => speakCurrentInstruction(), 260);
+      }
     }
 
     function renderStepTracker(totalSteps, currentIdx) {
@@ -2573,6 +2955,9 @@
     function openSettingsModal() {
       document.getElementById("volumeSlider").value = state.volume;
       document.getElementById("volumeValueLabel").textContent = Math.round(state.volume * 100) + "%";
+      const autoToggle = document.getElementById("autoSpeakToggle");
+      if (autoToggle) autoToggle.checked = !!state.autoSpeak;
+      applyAnimSpeed();
       document.getElementById("settingsModal").classList.add("active");
     }
 
@@ -2606,11 +2991,44 @@
       const grid = document.createElement("div");
       grid.className = "gallery-grid";
 
-      completed.forEach(id => {
+      function resolveGalleryItemMeta(id) {
+        if (id.startsWith("trace_")) {
+          const rest = id.slice(6);
+          const lastUnderscore = rest.lastIndexOf("_");
+          const baseLessonId = lastUnderscore > 0 ? rest.slice(0, lastUnderscore) : rest;
+          const baseLesson = lessonsData.find(l => l.id === baseLessonId);
+          if (baseLesson) {
+            return {
+              lesson: baseLesson,
+              isTrace: true,
+              isFreeDraw: false,
+              titleStr: `${baseLesson.title[state.lang] || baseLesson.title.it} (Ricalco)`,
+              iconEmoji: baseLesson.iconEmoji
+            };
+          }
+        }
         const lesson = lessonsData.find(l => l.id === id);
-        const isFreeDraw = !lesson;
-        const titleStr = isFreeDraw ? (state.lang === 'it' ? "Disegno Libero" : "Free Drawing") : (lesson.title[state.lang] || lesson.title.it);
-        const iconEmoji = isFreeDraw ? "🎨" : lesson.iconEmoji;
+        if (!lesson) {
+          return {
+            lesson: null,
+            isTrace: false,
+            isFreeDraw: true,
+            titleStr: state.lang === 'it' ? "Disegno Libero" : "Free Drawing",
+            iconEmoji: "🎨"
+          };
+        }
+        return {
+          lesson,
+          isTrace: false,
+          isFreeDraw: false,
+          titleStr: lesson.title[state.lang] || lesson.title.it,
+          iconEmoji: lesson.iconEmoji
+        };
+      }
+
+      completed.forEach(id => {
+        const meta = resolveGalleryItemMeta(id);
+        const { lesson, isFreeDraw, isTrace, titleStr, iconEmoji } = meta;
         const photoUrl = state.photos[id];
 
         const item = document.createElement("div");
@@ -2621,7 +3039,7 @@
           photoMarkup = `
             <div class="photo-box" onclick="viewFullPhoto('${id}')" title="${t.viewPhotoTitle}">
               <img src="${photoUrl}" alt="Disegno reale">
-              <div class="photo-tag-overlay">${t.realPhotoBadge}</div>
+              <div class="photo-tag-overlay">${isTrace ? '👻 Ricalco' : (isFreeDraw ? '🎨 Lavagna' : t.realPhotoBadge)}</div>
             </div>
           `;
         } else {
@@ -2646,10 +3064,11 @@
           </div>
 
           <div class="art-actions">
-            ${isFreeDraw ? '' : `<button class="art-action-btn redo" id="btnRedo_${id}" onclick="startLesson('${id}')"><span class="ico">🔄</span><span>${t.actionRedo}</span></button>`}
+            ${(isFreeDraw || isTrace) ? '' : `<button class="art-action-btn redo" id="btnRedo_${id}" onclick="startLesson('${id}')"><span class="ico">🔄</span><span>${t.actionRedo}</span></button>`}
             <button class="art-action-btn photo" id="btnPhoto_${id}" onclick="triggerPhotoForLesson('${id}')">
               <span class="ico">📷</span><span>${photoUrl ? t.actionChangePhoto : t.actionPhoto}</span>
             </button>
+            ${photoUrl ? `<button class="art-action-btn share" id="btnShare_${id}" onclick="shareOrDownloadPhoto('${id}')"><span class="ico">📤</span><span>Condividi</span></button>` : ''}
             <button class="art-action-btn delete" id="btnDelete_${id}" onclick="askDeleteDrawing('${id}')">
               <span class="ico">🗑️</span><span>${t.actionDelete}</span>
             </button>
@@ -2669,10 +3088,20 @@
     let pendingDeleteId = null;
 
     function askDeleteDrawing(lessonId) {
-      const lesson = lessonsData.find(l => l.id === lessonId);
+      let lesson = lessonsData.find(l => l.id === lessonId);
+      let isTrace = false;
+      if (!lesson && lessonId.startsWith("trace_")) {
+        const rest = lessonId.slice(6);
+        const lastUnderscore = rest.lastIndexOf("_");
+        const baseLessonId = lastUnderscore > 0 ? rest.slice(0, lastUnderscore) : rest;
+        lesson = lessonsData.find(l => l.id === baseLessonId);
+        isTrace = !!lesson;
+      }
       pendingDeleteId = lessonId;
       const t = I18N[state.lang];
-      const titleStr = lesson ? `${lesson.iconEmoji} ${lesson.title[state.lang] || lesson.title.it}` : (state.lang === 'it' ? "🎨 Disegno Libero" : "🎨 Free Drawing");
+      const titleStr = lesson
+        ? `${lesson.iconEmoji} ${lesson.title[state.lang] || lesson.title.it}${isTrace ? " (Ricalco)" : ""}`
+        : (state.lang === 'it' ? "🎨 Disegno Libero" : "🎨 Free Drawing");
       document.getElementById("confirmDeleteMsg").innerHTML = t.confirmDeleteMsg.replace("{title}", titleStr);
       document.getElementById("confirmDeleteModal").classList.add("active");
       playTone(330, "sine", 0.1);
@@ -2685,8 +3114,10 @@
 
     function confirmDeleteDrawing() {
       if (pendingDeleteId) {
-        state.completedLessons = state.completedLessons.filter(id => id !== pendingDeleteId);
-        delete state.photos[pendingDeleteId];
+        const delId = pendingDeleteId;
+        state.completedLessons = state.completedLessons.filter(id => id !== delId);
+        delete state.photos[delId];
+        idbDeletePhoto(delId);
         saveState();
         playTone(260, "triangle", 0.18);
       }
@@ -2698,13 +3129,60 @@
     function viewFullPhoto(lessonId) {
       const url = state.photos[lessonId];
       if (!url) return;
+      state.viewerPhotoId = lessonId;
       document.getElementById("photoViewerImg").src = url;
       document.getElementById("photoViewerModal").classList.add("active");
     }
 
     function closeFullPhoto() {
+      state.viewerPhotoId = null;
       document.getElementById("photoViewerModal").classList.remove("active");
       document.getElementById("photoViewerImg").src = "";
+    }
+
+    function shareCurrentViewerPhoto() {
+      if (state.viewerPhotoId) {
+        shareOrDownloadPhoto(state.viewerPhotoId);
+      }
+    }
+
+    async function shareOrDownloadPhoto(lessonId) {
+      const dataUrl = state.photos[lessonId];
+      if (!dataUrl) return;
+      soundPop();
+      const safeName = `matita-magica-${lessonId.replace(/[^a-z0-9_-]/gi, "_")}.jpg`;
+      if (window.AndroidShare && typeof window.AndroidShare.shareImage === "function") {
+        window.AndroidShare.shareImage(dataUrl, safeName);
+        return;
+      }
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], safeName, { type: blob.type || "image/jpeg" });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: "Il mio disegno con Matita Magica",
+            text: "Guarda il disegno che ho fatto con Matita Magica! 🎨",
+            files: [file]
+          });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+
+      // Fallback: download diretto
+      try {
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = safeName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("📥 Disegno scaricato!");
+      } catch (e) {
+        showToast("⚠️ Condivisione non disponibile su questo dispositivo");
+      }
     }
 
     /* -------------------------------------------------------------
@@ -2722,10 +3200,14 @@
       { hex: "eraser",  label: "Gomma", isSpecial: "eraser" }
     ];
 
+    const STAMPS_LIST = ["⭐", "❤️", "🌈", "🌸", "🦋", "✨", "☀️", "👑"];
+
     let canvasState = {
       ctx: null,
       canvas: null,
       isDrawing: false,
+      tool: "brush", // "brush" | "fill" | "stamp"
+      selectedStamp: "⭐",
       color: "#2B2D42",
       isRainbow: false,
       isEraser: false,
@@ -2735,8 +3217,159 @@
       historyIndex: -1,
       ghostOpacity: 0.35,
       lastPoint: null,
+      lastMid: null,
       activeLessonGuideId: ""
     };
+
+    function setCanvasTool(tool) {
+      soundPop();
+      canvasState.tool = tool;
+      document.getElementById("modeBrushBtn")?.classList.toggle("active", tool === "brush");
+      document.getElementById("modeFillBtn")?.classList.toggle("active", tool === "fill");
+      document.getElementById("modeStampBtn")?.classList.toggle("active", tool === "stamp");
+      document.getElementById("stampsBar")?.classList.toggle("visible", tool === "stamp");
+      if (tool === "fill" && canvasState.isEraser) {
+        canvasState.isEraser = false;
+      }
+    }
+
+    function selectStamp(emoji, btn) {
+      soundPop();
+      canvasState.selectedStamp = emoji;
+      document.querySelectorAll(".stamp-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function updateUndoRedoButtons() {
+      const btnUndo = document.getElementById("btnCanvasUndo");
+      const btnRedo = document.getElementById("btnCanvasRedo");
+      if (btnUndo) btnUndo.disabled = canvasState.historyIndex <= 0;
+      if (btnRedo) btnRedo.disabled = canvasState.historyIndex >= canvasState.history.length - 1;
+    }
+
+    function hexToRgba(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255, 255];
+    }
+
+    function floodFillCanvas(startX, startY, fillHex) {
+      const canvas = canvasState.canvas;
+      const ctx = canvasState.ctx;
+      if (!canvas || !ctx) return;
+
+      const x0 = Math.floor(startX);
+      const y0 = Math.floor(startY);
+      const w = canvas.width;
+      const h = canvas.height;
+      if (x0 < 0 || x0 >= w || y0 < 0 || y0 >= h) return;
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const startIdx = (y0 * w + x0) * 4;
+      const targetR = data[startIdx];
+      const targetG = data[startIdx + 1];
+      const targetB = data[startIdx + 2];
+      const targetA = data[startIdx + 3];
+
+      const [fillR, fillG, fillB, fillA] = hexToRgba(fillHex);
+      if (
+        Math.abs(targetR - fillR) < 4 &&
+        Math.abs(targetG - fillG) < 4 &&
+        Math.abs(targetB - fillB) < 4 &&
+        Math.abs(targetA - fillA) < 4
+      ) {
+        return;
+      }
+
+      const tolerance = 38;
+      function matchesTarget(idx) {
+        return (
+          Math.abs(data[idx] - targetR) <= tolerance &&
+          Math.abs(data[idx + 1] - targetG) <= tolerance &&
+          Math.abs(data[idx + 2] - targetB) <= tolerance &&
+          Math.abs(data[idx + 3] - targetA) <= tolerance
+        );
+      }
+
+      const visited = new Uint8Array(w * h);
+      const stack = [x0, y0];
+
+      while (stack.length > 0) {
+        const y = stack.pop();
+        const x = stack.pop();
+        const pos = y * w + x;
+        if (visited[pos]) continue;
+
+        let lx = x;
+        while (lx >= 0 && !visited[y * w + lx] && matchesTarget((y * w + lx) * 4)) {
+          lx--;
+        }
+        lx++;
+
+        let rx = x;
+        while (rx < w && !visited[y * w + rx] && matchesTarget((y * w + rx) * 4)) {
+          rx++;
+        }
+        rx--;
+
+        let spanAbove = false;
+        let spanBelow = false;
+
+        for (let cx = lx; cx <= rx; cx++) {
+          const cPos = y * w + cx;
+          visited[cPos] = 1;
+          const cIdx = cPos * 4;
+          data[cIdx] = fillR;
+          data[cIdx + 1] = fillG;
+          data[cIdx + 2] = fillB;
+          data[cIdx + 3] = fillA;
+
+          if (y > 0) {
+            const upPos = (y - 1) * w + cx;
+            const upMatch = !visited[upPos] && matchesTarget(upPos * 4);
+            if (!spanAbove && upMatch) {
+              stack.push(cx, y - 1);
+              spanAbove = true;
+            } else if (spanAbove && !upMatch) {
+              spanAbove = false;
+            }
+          }
+
+          if (y < h - 1) {
+            const downPos = (y + 1) * w + cx;
+            const downMatch = !visited[downPos] && matchesTarget(downPos * 4);
+            if (!spanBelow && downMatch) {
+              stack.push(cx, y + 1);
+              spanBelow = true;
+            } else if (spanBelow && !downMatch) {
+              spanBelow = false;
+            }
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      saveCanvasState();
+    }
+
+    function placeStampOnCanvas(x, y) {
+      const ctx = canvasState.ctx;
+      if (!ctx) return;
+      const fontSize = canvasState.brushSize <= 4 ? 56 : (canvasState.brushSize <= 8 ? 84 : 118);
+      const angle = ((Math.random() * 20) - 10) * Math.PI / 180;
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(canvasState.selectedStamp, 0, 0);
+      ctx.restore();
+      soundPop();
+      saveCanvasState();
+    }
 
     function initCanvasApp() {
       const sel = document.getElementById("selectTraceGuide");
@@ -2746,6 +3379,18 @@
           opt.value = l.id;
           opt.textContent = `${l.iconEmoji} ${l.title[state.lang] || l.title.it}`;
           sel.appendChild(opt);
+        });
+      }
+
+      const stampsBar = document.getElementById("stampsBar");
+      if (stampsBar && stampsBar.children.length === 0) {
+        STAMPS_LIST.forEach((emoji, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "stamp-btn" + (idx === 0 ? " active" : "");
+          btn.textContent = emoji;
+          btn.title = "Timbro " + emoji;
+          btn.onclick = () => selectStamp(emoji, btn);
+          stampsBar.appendChild(btn);
         });
       }
 
@@ -2770,6 +3415,7 @@
       }
 
       setupCanvasEvents();
+      updateUndoRedoButtons();
     }
 
     function selectColor(colorObj, btn) {
@@ -2780,13 +3426,16 @@
       if (colorObj.isSpecial === "rainbow") {
         canvasState.isRainbow = true;
         canvasState.isEraser = false;
+        if (canvasState.tool === "stamp") setCanvasTool("brush");
       } else if (colorObj.isSpecial === "eraser") {
         canvasState.isEraser = true;
         canvasState.isRainbow = false;
+        if (canvasState.tool !== "brush") setCanvasTool("brush");
       } else {
         canvasState.color = colorObj.hex;
         canvasState.isRainbow = false;
         canvasState.isEraser = false;
+        if (canvasState.tool === "stamp") setCanvasTool("brush");
       }
     }
 
@@ -2804,7 +3453,7 @@
       if (!canvas) return;
       if (!canvasState.canvas) {
         canvasState.canvas = canvas;
-        canvasState.ctx = canvas.getContext("2d");
+        canvasState.ctx = canvas.getContext("2d", { willReadFrequently: true });
         initCanvasApp();
       }
       if (canvasState.history.length === 0) {
@@ -2831,9 +3480,25 @@
 
       function onPointerDown(e) {
         e.preventDefault();
-        canvasState.isDrawing = true;
         const pos = getPos(e);
+
+        if (canvasState.tool === "stamp") {
+          placeStampOnCanvas(pos.x, pos.y);
+          return;
+        }
+
+        if (canvasState.tool === "fill") {
+          const fillHex = canvasState.isRainbow
+            ? PALETTE_COLORS[Math.floor(Math.random() * 7)].hex
+            : canvasState.color;
+          soundPop();
+          floodFillCanvas(pos.x, pos.y, fillHex);
+          return;
+        }
+
+        canvasState.isDrawing = true;
         canvasState.lastPoint = pos;
+        canvasState.lastMid = pos;
         soundPencil();
         
         const ctx = canvasState.ctx;
@@ -2864,7 +3529,14 @@
         e.preventDefault();
         const pos = getPos(e);
         const last = canvasState.lastPoint;
-        if (!last) { canvasState.lastPoint = pos; return; }
+        if (!last) {
+          canvasState.lastPoint = pos;
+          canvasState.lastMid = pos;
+          return;
+        }
+
+        const mid = { x: (last.x + pos.x) / 2, y: (last.y + pos.y) / 2 };
+        const prevMid = canvasState.lastMid || last;
 
         const ctx = canvasState.ctx;
         ctx.save();
@@ -2885,20 +3557,20 @@
           }
         }
 
-        const midX = (last.x + pos.x) / 2;
-        const midY = (last.y + pos.y) / 2;
-        ctx.moveTo(last.x, last.y);
-        ctx.quadraticCurveTo(last.x, last.y, midX, midY);
+        ctx.moveTo(prevMid.x, prevMid.y);
+        ctx.quadraticCurveTo(last.x, last.y, mid.x, mid.y);
         ctx.stroke();
         ctx.restore();
 
         canvasState.lastPoint = pos;
+        canvasState.lastMid = mid;
       }
 
       function onPointerUp(e) {
         if (canvasState.isDrawing) {
           canvasState.isDrawing = false;
           canvasState.lastPoint = null;
+          canvasState.lastMid = null;
           saveCanvasState();
         }
       }
@@ -2920,21 +3592,29 @@
         canvasState.history = canvasState.history.slice(0, canvasState.historyIndex + 1);
       }
       canvasState.history.push(canvasState.ctx.getImageData(0, 0, canvas.width, canvas.height));
-      if (canvasState.history.length > 12) {
+      if (canvasState.history.length > 20) {
         canvasState.history.shift();
       }
       canvasState.historyIndex = canvasState.history.length - 1;
+      updateUndoRedoButtons();
     }
 
     function undoCanvas() {
+      if (canvasState.historyIndex <= 0) return;
       soundPop();
-      if (canvasState.historyIndex > 0) {
-        canvasState.historyIndex--;
-        const imgData = canvasState.history[canvasState.historyIndex];
-        canvasState.ctx.putImageData(imgData, 0, 0);
-      } else if (canvasState.historyIndex === 0) {
-        canvasState.ctx.clearRect(0, 0, canvasState.canvas.width, canvasState.canvas.height);
-      }
+      canvasState.historyIndex--;
+      const imgData = canvasState.history[canvasState.historyIndex];
+      canvasState.ctx.putImageData(imgData, 0, 0);
+      updateUndoRedoButtons();
+    }
+
+    function redoCanvas() {
+      if (canvasState.historyIndex >= canvasState.history.length - 1) return;
+      soundPop();
+      canvasState.historyIndex++;
+      const imgData = canvasState.history[canvasState.historyIndex];
+      canvasState.ctx.putImageData(imgData, 0, 0);
+      updateUndoRedoButtons();
     }
 
     function clearCanvas() {
@@ -2980,18 +3660,23 @@
       tCtx.fillStyle = "#FFFFFF";
       tCtx.fillRect(0, 0, temp.width, temp.height);
       tCtx.drawImage(canvasState.canvas, 0, 0);
-      const dataUrl = temp.toDataURL("image/jpeg", 0.82);
+      const dataUrl = temp.toDataURL("image/jpeg", 0.84);
 
-      const targetLessonId = canvasState.activeLessonGuideId || ("free_" + Date.now());
+      // Usa un ID dedicato per i ricalchi così non sovrascrive l'eventuale foto reale su carta della lezione
+      const targetLessonId = canvasState.activeLessonGuideId
+        ? (`trace_${canvasState.activeLessonGuideId}_${Date.now()}`)
+        : ("free_" + Date.now());
       
+      if (!storePhoto(targetLessonId, dataUrl)) return;
+
       if (!state.completedLessons.includes(targetLessonId)) {
         state.completedLessons.push(targetLessonId);
       }
-      storePhoto(targetLessonId, dataUrl);
       saveState();
 
       soundFanfare();
       triggerConfetti();
+      showToast("💾 Disegno salvato nei tuoi Disegni!");
       switchView('gallery');
     }
 
@@ -2999,6 +3684,8 @@
        13. INIZIALIZZAZIONE
        ------------------------------------------------------------- */
     window.addEventListener("DOMContentLoaded", () => {
+      applyAnimSpeed();
+      hydratePhotosFromIndexedDb();
       initFilters();
       applyLocalization();
       renderLessonsGrid();
