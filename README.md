@@ -1,5 +1,7 @@
 # ✏️ Matita Magica
 
+*Interactive drawing lessons for children: 14 step-by-step animated tutorials, voice guidance and a personal gallery.*
+
 > Web App educativa e interattiva per bambini per imparare a disegnare passo-passo, ottimizzata per browser desktop, smartphone e tablet.
 
 [![Prova Ora](https://img.shields.io/badge/PROVA%20ORA-Live%20su%20GitHub%20Pages-success?style=for-the-badge&logo=github)](https://davide-raimondi.github.io/matita-magica/)
@@ -54,3 +56,7 @@ git clone [https://github.com/davide-raimondi/matita-magica.git](https://github.
 Progettata e sviluppata da **Davide Raimondi**.
 - **GitHub**: [@davide-raimondi](https://github.com/davide-raimondi)
 - **Instagram**: [@davide.raimondi94](https://www.instagram.com/davide.raimondi94)
+
+---
+
+© 2026 Davide Raimondi. Tutti i diritti riservati.
