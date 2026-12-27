@@ -2,6 +2,11 @@
 
 *Interactive drawing lessons for children: 14 step-by-step animated tutorials, voice guidance and a personal gallery.*
 
+
+<p align="center">
+  <img src="https://image.thum.io/get/width/540/https://davide-raimondi.github.io/matita-magica/" alt="Schermata di matita-magica" width="320" />
+</p>
+
 > Web App educativa e interattiva per bambini per imparare a disegnare passo-passo, ottimizzata per browser desktop, smartphone e tablet.
 
 [![Prova Ora](https://img.shields.io/badge/PROVA%20ORA-Live%20su%20GitHub%20Pages-success?style=for-the-badge&logo=github)](https://davide-raimondi.github.io/matita-magica/)
